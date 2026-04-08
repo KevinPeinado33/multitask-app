@@ -21,14 +21,35 @@ if (password.length < 6) {
 
 
 //Simulation of the username
-const usuarioCorrecto = 'maria44@gmail.com';
-const passwordCorrecto = '123456';
+const users = getUser();
+//buscar usuario
+const userFound = users.find(u=> u.email===email);
 
-if (email !== usuarioCorrecto || password !== passwordCorrecto) {
-  alert ('Incorrect username or password');
+if (!userFound) {
+  alert('User noy found');
   return;
 }
- 
-alert ('Login:)')
 
+// validar contraseña
+  if (userFound.password !== password) {
+    alert('Incorrect password');
+    return;}
+ 
+
+
+//login 
+    alert ('Login:)');
+
+}
+
+
+ localStorage.setItem('currentUser', JSON.stringify(userFound));
+
+
+function getUser () {
+  const data = localStorage.getItem('users');
+  if (data === null) {
+    return [];
+  }
+  return JSON.parse(data);
 }
