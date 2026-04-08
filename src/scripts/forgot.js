@@ -13,7 +13,7 @@ function recover() {
     return;
   }
 
-  // search user
+  // user search 
   const users = getUser();
   const userFound = users.find(u => u.email === email);
 
@@ -22,6 +22,6 @@ function recover() {
     return;
   }
 
-  // Prototipo: solo mostrar mensaje
+  // Only message show 
   alert("We sent a code to your email");
 }

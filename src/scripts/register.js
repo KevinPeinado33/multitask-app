@@ -1,7 +1,6 @@
 
 console.log('test');
 
-// puedes registrar objetos pq tu tienes usuario y contrase;a
 function register() {
 
   const email = document.getElementById('email').value;
@@ -22,9 +21,7 @@ function register() {
     return;
   }
 
-  // arreglo (traer usuarios del localstorage)
-  //localStorage.setItem('usuarios', (email + ' ' + password).toString())
-  //atraer usuarios
+  // arrangements
   let users = getUser();
   //validar si existen
   const userExist = users.find(u => u.email === email);
@@ -34,16 +31,16 @@ function register() {
     return;
   }
 
-  //crear objeto usuario
+  //objet
   const newUser = {
     email: email,
     password: password,
   };
 
-  //agregar array 
+  //array 
   users.push(newUser);
 
-  //guardar nuevamente
+  //save again
   localStorage.setItem('users', JSON.stringify(users));
 
   alert('all good:p');
