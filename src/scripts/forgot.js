@@ -1,21 +1,27 @@
-function recuperar() {
-  const email = document.getElementById("email").value;
-  const emailGuardado = localStorage.getItem("email");
-  const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  // validar formato
-  if (!regexEmail.test(email)) {
-    alert("Ingresa un correo válido");
-    return;
-  }
-
-  // verificar si existe
-  if (email !== emailGuardado) {
-    alert("Este correo no está registrado");
-    return;
-  }
-
-  // simulación de envío
-  alert("Te enviamos un enlace para restablecer tu contraseña");
+function getUser() {
+  const data = localStorage.getItem('users');
+  if (!data) return [];
+  return JSON.parse(data);
 }
 
+function recover() {
+  const email = document.getElementById("email").value;
+
+  // Validade format basic
+  if (!email.includes('@')) {
+    alert("Enter a valid email");
+    return;
+  }
+
+  // user search 
+  const users = getUser();
+  const userFound = users.find(u => u.email === email);
+
+  if (!userFound) {
+    alert("This email is not registered");
+    return;
+  }
+
+  // Only message show 
+  alert("We sent a code to your email");
+}
