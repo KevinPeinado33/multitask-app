@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multitask App</title>
+  <link rel="stylesheet" href="homepage.css">
+</head>
+
+<body>
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    
+    <div class="logo">
+      <img src="../Images/Logo.png" alt="logo">
+      <span>Multitask app</span>
+    </div>
+    
+
+   <ul class="menu">
+  <li class="active" onclick="goTo('dashboard')"> <i data-lucide="home"></i> Dashboard</li>
+
+  <li onclick="goTo('mytasks')"> <i data-lucide="check-square"></i> My Tasks
+    <span class="badge" id="badge-all"></span> </li>
+
+  <li onclick="goTo('work')"> <i data-lucide="briefcase"></i> Work 
+  <span class="badge" id="badge-work"></span></li>
+
+  <li onclick="goTo('personal')"> <i data-lucide="user"></i> Personal
+  <span class="badge" id="badge-personal"></span> </li>
+
+  <li onclick="goTo('study')"> <i data-lucide="book"></i> Study
+  <span class="badge" id="badge-study"></span></li>
+
+  <li onclick="goTo('completed')"><i data-lucide="check"></i> Completed
+  <span class="badge" id="badge-done"></span> </li>
+
+  <li onclick="goTo('settings')"> <i data-lucide="settings"></i> Settings</li>
+</ul>
+
+    <!-- User area with logout -->
+   <div class="user-area">
+  <div class="user">
+    <div class="avatar">AM</div>
+    <div class="user-info">
+      <div class="user-name">Francelys Lazaro</div>
+      <div class="user-role">Basic User</div>
+    </div>
+  
+  </div>
+  <button class="btn-logout" onclick="logout()">Log out</button>
+</div>
+  </aside>
+
+  <!-- Main -->
+  <main class="content">
+
+    <!-- ── DASHBOARD ── -->
+    <section id="page-dashboard" class="page active">
+      <div class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Summary of your tasks</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-label">Total Tasks</span>
+          <span class="stat-number blue" id="stat-total">0</span>
+        </div>
+        <div class="stat-card orange-card">
+          <span class="stat-label">Pending</span>
+          <span class="stat-number orange" id="stat-pending">0</span>
+        </div>
+        <div class="stat-card green-card">
+          <span class="stat-label">Completed</span>
+          <span class="stat-number green" id="stat-done">0</span>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-top">
+          <span>Global Progress</span>
+          <span class="blue" id="progress-pct">0%</span>
+        </div>
+        <div class="progress-bg">
+          <div class="progress-fill" id="progress-bar"></div>
+        </div>
+        <small id="progress-label">0 of 0 tasks completed</small>
+      </div>
+    </section>
+
+    <!-- ── MY TASKS ── -->
+    <section id="page-mytasks" class="page">
+      <div class="page-header">
+        <div>
+          <h1>My Tasks</h1>
+          <p>All your tasks</p>
+        </div>
+        <div class="header-actions">
+          <!-- Priority pill filters -->
+          <div class="pill-filters">
+            <button class="pill active" onclick="setPillFilter('mytasks', 'all', this)">All</button>
+            <button class="pill" onclick="setPillFilter('mytasks', 'high', this)">High</button>
+            <button class="pill" onclick="setPillFilter('mytasks', 'medium', this)">Medium</button>
+            <button class="pill" onclick="setPillFilter('mytasks', 'low', this)">Low</button>
+          </div>
+          <span class="order-label">Sort:</span>
+          <select id="filter-order-mytasks" class="filter-select" onchange="applyFilters('mytasks')">
+            <option value="default">Default</option>
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+          </select>
+          <button class="btn-primary" onclick="openModal('mytasks')">+ New Task</button>
+        </div>
+      </div>
+      <!-- Progress bar inline -->
+      <div class="inline-progress">
+        <span>Progress: <strong class="blue" id="pct-mytasks">0%</strong></span>
+        <span id="count-mytasks" class="count-label"></span>
+      </div>
+      <div class="inline-progress-bar-bg"><div class="inline-progress-bar-fill" id="bar-mytasks"></div></div>
+
+      <div id="tasklist-mytasks" class="task-list"></div>
+    </section>
+
+    <!-- ── WORK ── -->
+    <section id="page-work" class="page">
+      <div class="page-header">
+        <div><h1>Work</h1><p>Your work tasks</p></div>
+        <div class="header-actions">
+          <div class="pill-filters">
+            <button class="pill active" onclick="setPillFilter('work', 'all', this)">All</button>
+            <button class="pill" onclick="setPillFilter('work', 'high', this)">High</button>
+            <button class="pill" onclick="setPillFilter('work', 'medium', this)">Medium</button>
+            <button class="pill" onclick="setPillFilter('work', 'low', this)">Low</button>
+          </div>
+          <span class="order-label">Sort:</span>
+          <select id="filter-order-work" class="filter-select" onchange="applyFilters('work')">
+            <option value="default">Default</option>
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+          </select>
+          <button class="btn-primary" onclick="openModal('work')">+ New Task</button>
+        </div>
+      </div>
+      <div class="inline-progress">
+        <span>Progress: <strong class="blue" id="pct-work">0%</strong></span>
+        <span id="count-work" class="count-label"></span>
+      </div>
+      <div class="inline-progress-bar-bg"><div class="inline-progress-bar-fill" id="bar-work"></div></div>
+      <div id="tasklist-work" class="task-list"></div>
+    </section>
+
+    <!-- ── PERSONAL ── -->
+    <section id="page-personal" class="page">
+      <div class="page-header">
+        <div><h1>Personal</h1><p>Your personal tasks</p></div>
+        <div class="header-actions">
+          <div class="pill-filters">
+            <button class="pill active" onclick="setPillFilter('personal', 'all', this)">All</button>
+            <button class="pill" onclick="setPillFilter('personal', 'high', this)">High</button>
+            <button class="pill" onclick="setPillFilter('personal', 'medium', this)">Medium</button>
+            <button class="pill" onclick="setPillFilter('personal', 'low', this)">Low</button>
+          </div>
+          <span class="order-label">Sort:</span>
+          <select id="filter-order-personal" class="filter-select" onchange="applyFilters('personal')">
+            <option value="default">Default</option>
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+          </select>
+          <button class="btn-primary" onclick="openModal('personal')">+ New Task</button>
+        </div>
+      </div>
+      <div class="inline-progress">
+        <span>Progress: <strong class="blue" id="pct-personal">0%</strong></span>
+        <span id="count-personal" class="count-label"></span>
+      </div>
+      <div class="inline-progress-bar-bg"><div class="inline-progress-bar-fill" id="bar-personal"></div></div>
+      <div id="tasklist-personal" class="task-list"></div>
+    </section>
+
+    <!-- ── STUDY ── -->
+    <section id="page-study" class="page">
+      <div class="page-header">
+        <div><h1>Study</h1><p>Your study tasks</p></div>
+        <div class="header-actions">
+          <div class="pill-filters">
+            <button class="pill active" onclick="setPillFilter('study', 'all', this)">All</button>
+            <button class="pill" onclick="setPillFilter('study', 'high', this)">High</button>
+            <button class="pill" onclick="setPillFilter('study', 'medium', this)">Medium</button>
+            <button class="pill" onclick="setPillFilter('study', 'low', this)">Low</button>
+          </div>
+          <span class="order-label">Sort:</span>
+          <select id="filter-order-study" class="filter-select" onchange="applyFilters('study')">
+            <option value="default">Default</option>
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+          </select>
+          <button class="btn-primary" onclick="openModal('study')">+ New Task</button>
+        </div>
+      </div>
+      <div class="inline-progress">
+        <span>Progress: <strong class="blue" id="pct-study">0%</strong></span>
+        <span id="count-study" class="count-label"></span>
+      </div>
+      <div class="inline-progress-bar-bg"><div class="inline-progress-bar-fill" id="bar-study"></div></div>
+      <div id="tasklist-study" class="task-list"></div>
+    </section>
+
+    <!-- ── COMPLETED ── -->
+    <section id="page-completed" class="page">
+      <div class="page-header">
+        <div><h1>Completed</h1><p>Tasks you've finished</p></div>
+        <div class="header-actions">
+          <span class="order-label">Sort:</span>
+          <select id="filter-order-completed" class="filter-select" onchange="applyFilters('completed')">
+            <option value="default">Default</option>
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+          </select>
+          <button class="btn-primary" onclick="openModal('completed')">+ New Task</button>
+        </div>
+      </div>
+      <div id="tasklist-completed" class="task-list"></div>
+    </section>
+
+    <!-- ── SETTINGS ── -->
+    <section id="page-settings" class="page">
+      <div class="page-header">
+        <div><h1>Settings</h1><p>App configuration</p></div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Data</h3>
+        <p>Manage the tasks stored on this device.</p>
+        <button class="btn-danger" onclick="clearAllTasks()">🗑️ Delete all tasks</button>
+      </div>
+
+      <div class="settings-section">
+        <h3>Account</h3>
+        <p>Signed in as <strong>Ana Martinez</strong> · Basic User</p>
+        <button class="btn-danger" onclick="logout()">⏻ Log out</button>
+      </div>
+
+      <div class="settings-section">
+        <h3>About</h3>
+        <p>Multitask App — simple task manager built with HTML, CSS & JS.</p>
+        <p style="margin-top:6px; color:#9ca3af; font-size:13px;">Version 1.0</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="edit-modal" onclick="closeEditModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Edit Task</h2>
+      <button class="close-btn" onclick="closeEditModal()">✕</button>
+    </div>
+    <input type="text" id="edit-taskInput" placeholder="Task name..." />
+    <input type="text" id="edit-taskNote" placeholder="Note (optional)..." />
+    <select id="edit-category">
+      <option value="work"> Work</option>
+      <option value="personal"> Personal</option>
+      <option value="study">Study</option>
+    </select>
+    <select id="edit-priority">
+      <option value="high">🔴 High priority</option>
+      <option value="medium">🟡 Medium priority</option>
+      <option value="low">🟢 Low priority</option>
+    </select>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveEdit()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- New Task Modal -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>New Task</h2>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <input type="text" id="taskInput" placeholder="Task name..." />
+    <input type="text" id="taskNote" placeholder="Note (optional)..." />
+    <select id="modal-category">
+      <option value="work"> Work</option>
+      <option value="personal"> Personal</option>
+      <option value="study"> Study</option>
+    </select>
+    <select id="modal-priority">
+      <option value="high">🔴 High priority</option>
+      <option value="medium">🟡 Medium priority</option>
+      <option value="low">🟢 Low priority</option>
+    </select>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" onclick="addTask()">Add Task</button>
+    </div>
+  </div>
+</div>
+<script src="../scripts/homepage.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+</body>
+</html>
