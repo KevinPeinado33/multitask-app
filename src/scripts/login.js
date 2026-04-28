@@ -36,16 +36,13 @@ function validate() {
     return;
   }
 
-
-
-  //login 
-  alert('Login:)');
-
-}
-
-
 localStorage.setItem('currentUser', JSON.stringify(userFound));
 
+  //login 
+alert('Login:)');
+window.location.href= "../pages/homepage.html";
+
+}
 
 function getUser() {
   const data = localStorage.getItem('users');
@@ -53,4 +50,5 @@ function getUser() {
     return [];
   }
   return JSON.parse(data);
+
 }

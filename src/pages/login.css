@@ -1,6 +1,6 @@
 body {
   font-family: Arial,sans-serif;
-  background: linear-gradient(to right, #8820a7, #921707);
+  background: linear-gradient(135deg,purple 30%, #921707);
   display: flex;
   justify-content: center;
   align-items:center;
